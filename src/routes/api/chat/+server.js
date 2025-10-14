@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { Orchestrator } from '$lib/orchestrators/ExampleJoySadOrchestrator.js';
+import { Orchestrator } from '$lib/orchestrators/AggregatorOrchestrator.js';
 
 /**
  * Handle chat POST requests for a single-turn pipeline execution.
@@ -18,9 +18,9 @@ export async function POST({ request }) {
   try {
     const orchestrator = new Orchestrator();
     const contents = history.map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.content }] }));
-    
+
     const { assistantMessage, frameSet, agent, reasons } = await orchestrator.orchestrate(contents);
-    
+
     return json({ assistantMessage, replierInput: { frameSet, contextCount: history.length, agent, reasons } });
   } catch (err) {
     const msg = String(err?.message || err || '').toLowerCase();

@@ -1,8 +1,9 @@
 // Orchestrator: single-prompt agent selection → agent respond
 
 import { geminiGenerate } from '../gemini.js';
-import { JoyAgent } from '../agents/ExampleJoyAgent.js';
-import { SadAgent } from '../agents/ExampleSadAgent.js';
+import { JoyAgent } from '../agents/ExampleMomAgent.js';
+import { JoyAgent as DadAgent } from '../agents/ExampleDadAgent.js';
+import { SadAgent } from '../agents/ExampleYoungerSiblingAgent.js';
 
 const SELECTION_SCHEMA = {
   type: 'OBJECT',
@@ -14,15 +15,16 @@ const SELECTION_SCHEMA = {
 };
 export class Orchestrator {
   constructor() {
-    this.name = 'joy_sad';
+    this.name = 'router';
     this.agentByName = {
-      joy: new JoyAgent(),
-      sad: new SadAgent()
+      mom: new JoyAgent(),
+      dad: new DadAgent(),
+      younger_sibling: new SadAgent()
     };
   }
 
   async _respondWith(agentName, contents) {
-    const agent = this.agentByName[agentName] || this.agentByName.joy;
+    const agent = this.agentByName[agentName] || this.agentByName.mom;
     const res = await agent.respond(contents);
     return res?.text || '';
   }
@@ -33,7 +35,7 @@ export class Orchestrator {
         1) What emotions would best connect with the user right now, and what do they need (e.g., reassurance, validation, encouragement, caution)? Prioritize the latest user message while considering prior user messages with light recency weighting.
         2) Pick the agent whose voice best matches that need.
 
-        Available agents: "joy", "sad". ONLY USE ONE OF THESE AGENTS.
+        Available agents: "mom", "dad", "younger_sibling". ONLY USE ONE OF THESE AGENTS.
 
         Constraints:
         - Speak only through structured output. No extra text.
@@ -42,8 +44,8 @@ export class Orchestrator {
 
         Output strictly as JSON:
         {
-          "agent": "joy",
-          "reasons": "User celebrated good news; needs warm encouragement"
+          "agent": "mom",
+          "reasons": "User needs mom's advice."
         }`;
 
     const result = await geminiGenerate({
@@ -52,9 +54,9 @@ export class Orchestrator {
       config: { responseMimeType: 'application/json', responseSchema: SELECTION_SCHEMA }
     });
 
-    let agent = 'joy';
-    let reasons = 'Defaulted to joy';
-    
+    let agent = 'mom';
+    let reasons = 'Defaulted to mom';
+
     try {
       const parsed = JSON.parse(result.text || '{}');
       agent = parsed?.agent;
@@ -67,5 +69,3 @@ export class Orchestrator {
     return { assistantMessage: text || '', frameSet, agent, reasons };
   }
 }
-
-

@@ -1,13 +1,13 @@
 <script>
   import { onMount } from 'svelte';
-  
+
   let input = '';
   let messages = [];
   let debugOpen = false;
   let replierInput = null; // { frameSet, contextCount, agent, reasons }
   let isLoading = false;
   let errorMsg = '';
-  
+
 
   onMount(() => {});
 
@@ -85,6 +85,11 @@
   .assistant { background: #f5f7fb; color: #0f172a; align-self: flex-start; border: 1px solid #e5e7eb; }
   .bubble:hover { outline: 2px solid transparent; box-shadow: 0 1px 0 rgba(2,6,23,0.04); }
   .meta { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.15rem; }
+  
+  /* Color classes for agent responses */
+  :global(.mom-text) { color: #2563eb !important; }
+  :global(.dad-text) { color: #059669 !important; }
+  :global(.sibling-text) { color: #ea580c !important; }
 
   .toolbar { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin: 0.75rem 0; }
 
@@ -141,7 +146,7 @@
     {#each messages as m, i}
       <div class="bubble {m.role}">
         <div class="meta">{m.role}</div>
-        <div>{m.content}</div>
+        <div>{@html m.content}</div>
       </div>
     {/each}
     {#if isLoading}
