@@ -48,14 +48,14 @@ export class Orchestrator {
 
     Guidelines:
     - Synthesize the different perspectives into one flowing response
-    - Maintain the caring, supportive family tone
-    - Include the most helpful advice from each member
+    - Maintain the family tone
+    - Include the most relevant advice from each member
     - Make it feel natural and conversational
     - Don't just concatenate - truly blend the responses`;
 
     const aggregatedResponse = await geminiGenerate({
       contents: [{ role: 'user', parts: [{ text: aggregationPrompt }] }],
-      systemPrompt: 'You are a family counselor helping to synthesize responses from family members into one coherent, supportive message.'
+      systemPrompt: 'You are a family counselor helping to synthesize responses from family members into one coherent message.'
     });
 
     const frameSet = {

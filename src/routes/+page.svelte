@@ -40,22 +40,22 @@
 <style>
   :global(:root) {
     --bg: #0f172a;
-    --bg-grad-a: #0b1223;
-    --bg-grad-b: #111827;
+    --bg-grad-a: #1b0b0b; /* deep red-tinted background start */
+    --bg-grad-b: #2a0f0f; /* deep red-tinted background end */
     --card: #ffffff;
     --card-muted: #f8fafc;
     --border: #e5e7eb;
     --text: #0f172a;
     --muted: #64748b;
-    --primary: #2563eb;
-    --primary-600: #1d4ed8;
+    --primary: #dc2626; /* red */
+    --primary-600: #b91c1c; /* darker red */
   }
 
   :global(html, body) {
     height: 100%;
     margin: 0;
-    background: radial-gradient(1200px 600px at 20% -10%, rgba(37,99,235,0.25), transparent),
-                radial-gradient(900px 500px at 100% 0%, rgba(34,197,94,0.18), transparent),
+    background: radial-gradient(1200px 600px at 20% -10%, rgba(220,38,38,0.25), transparent),
+                radial-gradient(900px 500px at 100% 0%, rgba(239,68,68,0.18), transparent),
                 linear-gradient(180deg, var(--bg-grad-a), var(--bg-grad-b));
     color: var(--text);
     font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
@@ -81,11 +81,11 @@
   }
   .flexcol { display: flex; flex-direction: column; gap: 0.35rem; }
   .bubble { padding: 0.65rem 0.85rem; border-radius: 12px; margin: 0.25rem 0; max-width: 80%; white-space: pre-wrap; line-height: 1.4; }
-  .user { background: #e8f0ff; color: #0b1a3a; align-self: flex-end; border: 1px solid #c7d2fe; }
-  .assistant { background: #f5f7fb; color: #0f172a; align-self: flex-start; border: 1px solid #e5e7eb; }
+  .user { background: #ffe8e8; color: #3a0b0b; align-self: flex-end; border: 1px solid #fecaca; }
+  .assistant { background: #fff5f5; color: #0f172a; align-self: flex-start; border: 1px solid #fecaca; }
   .bubble:hover { outline: 2px solid transparent; box-shadow: 0 1px 0 rgba(2,6,23,0.04); }
   .meta { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.15rem; }
-  
+
   /* Color classes for agent responses */
   :global(.mom-text) { color: #2563eb !important; }
   :global(.dad-text) { color: #059669 !important; }
@@ -97,7 +97,7 @@
     padding: 0.6rem 0.7rem; border-radius: 10px; border: 1px solid var(--border); background: var(--card);
     outline: none; transition: border-color .15s ease, box-shadow .15s ease;
   }
-  input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+  input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(220,38,38,0.15); }
 
   :global(button) { padding: 0.55rem 0.9rem; border: 1px solid transparent; border-radius: 10px; background: var(--primary); color: white; cursor: pointer; font-weight: 550; }
   :global(button:hover) { background: var(--primary-600); }
